@@ -1,0 +1,16 @@
+set up a conda environment and install the dependencies according to the official document
+pip install -r otel_reqs.txt
+pip install -e.[search-ddg]
+pip install quart
+
+then use runapp.sh to run the server
+this take only one parameter which is called task
+
+test is depreciated because of temporary files
+configure the model type in app.py,defulat set to openai
+
+Besides, you may run into token counter issues, so you woulbe have to config your max tokens in 
+TOKEN_MAX field in metagpt/utils/token_counter.py
+attention! This model name in the TOKEN_MAX field has to max the model name you specified
+
+curl -X POST http://localhost:8990/execute   -H "Content-Type: application/json"   -d '{"task":"write me a python script that sums a list"}'

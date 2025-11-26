@@ -1,0 +1,8 @@
+opentelemetry-distro
+opentelemetry-exporter-otlp
+opentelemetry-instrumentation-requests
+opentelemetry-instrumentation-httpx
+opentelemetry-instrumentation-threading
+opentelemetry-instrumentation-langchain
+opentelemetry-instrumentation-asyncio
+opentelemetry-instrumentation-openai
