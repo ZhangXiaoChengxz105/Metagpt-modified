@@ -147,29 +147,6 @@ async def startup(
         init_config: bool = typer.Option(default=False, help="Initialize the configuration file for MetaGPT."),
     ):
         """Run a startup. Be a boss."""
-        # SERVICE_NAME = ResourceAttributes.SERVICE_NAME
-        # # tracer = trace_provider.get_tracer(f"taubench-tracer")
-        # trace_provider = TracerProvider(
-        #     resource=Resource.create({SERVICE_NAME: 'MetaGpt'})
-        # )
-        # set_tracer_provider(trace_provider)
-
-
-        # trace_provider.add_span_processor(
-        #     BatchSpanProcessor(
-        #         OTLPSpanExporter(endpoint= 'http://sprc00.csl.illinois.edu:4317', insecure=True)
-        #     )
-        # )
-        # # trace_provider.add_span_processor(BatchSpanProcessor(ConsoleSpanExporter()))
-        # tracer = trace_provider.get_tracer(f"Metagpt-tracer")
-        # # trace_provider.add_span_processor(BatchSpanProcessor(ConsoleSpanExporter()))
-        # ThreadingInstrumentor().instrument()
-        # RequestsInstrumentor().instrument()
-        # HTTPXClientInstrumentor().instrument()
-        # LangchainInstrumentor().instrument()
-        # AsyncioInstrumentor().instrument()
-        # otel_initialized = True
-        # with tracer.start_as_current_span("start_process", kind=SpanKind.SERVER) as span:
 
         if init_config:
             copy_config_to()
@@ -220,25 +197,6 @@ async    def alternative_start_up(
         ):
         ## alternative version with function arugment parsing
         "Run a startup. Be a boss."""
-        # TODO: delete after verifying moving instrumentation to app works.
-        # otlp_endpoint = os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT", "http://sprc00.csl.illinois.edu:4317")
-        # version = os.environ.get("VERSION")
-        # SERVICE_NAME = ResourceAttributes.SERVICE_NAME
-        # trace_provider = TracerProvider(
-        #     resource=Resource.create({SERVICE_NAME: f'MetaGpt_{version}'})
-        # )
-        # set_tracer_provider(trace_provider)
-
-        # trace_provider.add_span_processor(
-        #     BatchSpanProcessor(
-        #         OTLPSpanExporter(endpoint=otlp_endpoint, insecure=True)
-        #     )
-        # )
-        # tracer = trace_provider.get_tracer(f"Metagpt-tracer")
-        # ThreadingInstrumentor().instrument()
-        # RequestsInstrumentor().instrument()
-        # HTTPXClientInstrumentor().instrument()
-
         # with tracer.start_as_current_span("start_process", kind=SpanKind.SERVER) as span:
         with tracer.start_as_current_span(f"setup"):
             if init_config:
